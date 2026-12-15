@@ -6,6 +6,6 @@
  *   and sample wishes are shown.
  */
 window.CONFIG = {
-  RSVP_URL: '',
+  RSVP_URL: 'https://script.google.com/macros/s/AKfycbxBPTRQi_utsswo89ttA7yGAM27orAbG3IQkmN71GpThn5eOXjvM8KPVdpwjj0IpVtgCQ/exec',
   MAX_WISHES: 50
 };
