@@ -1,0 +1,6 @@
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+# Python cache from tools/build.py
+__pycache__/
