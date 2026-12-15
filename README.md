@@ -36,7 +36,9 @@ Setelah mengubah file mockup, jalankan build lagi (lihat di bawah).
 6. Salin **Web app URL** (berakhiran `/exec`).
 7. Buka `js/config.js`. Tempel URL itu ke `RSVP_URL`.
 
-Setiap konfirmasi masuk sebagai 1 baris di tab `RSVP`. Untuk menyembunyikan ucapan dari website, ubah kolom **Tampilkan** menjadi `FALSE`.
+Setiap konfirmasi masuk sebagai 1 baris di tab `RSVP`.
+
+**Merapikan tampilan Sheet (sekali saja):** di editor Apps Script, pilih fungsi `rapikanSheet` di menu di sebelah tombol **Debug**, lalu klik **Run**. Fungsi ini memberi warna undangan pada tab `RSVP` dan membuat tab `Ringkasan` berisi jumlah tamu. Data tidak berubah. Deploy ulang tidak perlu. Untuk menyembunyikan ucapan dari website, ubah kolom **Tampilkan** menjadi `FALSE`.
 
 Jika `RSVP_URL` kosong, website berjalan dalam mode demo. Formulir tidak menyimpan data, dan ucapan contoh yang tampil.
 
