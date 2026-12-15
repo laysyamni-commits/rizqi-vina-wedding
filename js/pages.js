@@ -29,7 +29,9 @@ class UndanganPage extends DCLogic {
       { src: 'assets/img/foto-1.webp', alt: 'Tertawa bersama di depan kafe', cap: 'laughter, always', pos: 'center 55%', radius: '120px 120px 10px 10px', pad: '0', frame: 'transparent', tilt: '0deg' },
       { src: 'assets/img/foto-2.webp', alt: 'Bersandar di dinding keramik', cap: 'where it all began', pos: 'center 35%', radius: '2px', pad: '10px 10px 40px', frame: '#fffdf8', tilt: '-3deg' },
       { src: 'assets/img/foto-3.webp', alt: 'Duduk di depan jendela kafe', cap: 'our little world', pos: '48% center', radius: '50%', pad: '0', frame: 'transparent', tilt: '0deg' },
-      { src: 'assets/img/foto-4.webp', alt: 'Menaiki tangga jembatan', cap: 'every step, together', pos: '50% center', radius: '10px 10px 120px 120px', pad: '0', frame: 'transparent', tilt: '0deg' }
+      { src: 'assets/img/foto-4.webp', alt: 'Menaiki tangga jembatan', cap: 'every step, together', pos: '50% center', radius: '10px 10px 120px 120px', pad: '0', frame: 'transparent', tilt: '0deg' },
+      { src: 'assets/img/foto-5.webp', alt: 'Tertawa bersama di jembatan pada malam hari', cap: 'laughing at the little things', pos: 'center 78%', radius: '2px', pad: '10px 10px 40px', frame: '#fffdf8', tilt: '3deg' },
+      { src: 'assets/img/foto-6.webp', alt: 'Berjalan berdua di jembatan penyeberangan', cap: 'walking home, together', pos: 'center 80%', radius: '120px 120px 10px 10px', pad: '0', frame: 'transparent', tilt: '0deg' }
     ];
     const go = (i) => {
       const n = (i + P.length) % P.length;
