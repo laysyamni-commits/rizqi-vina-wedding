@@ -17,6 +17,24 @@ var SHEET_NAME = 'RSVP';
 var SUMMARY_NAME = 'Ringkasan';
 var HEADERS = ['No', 'Waktu', 'Nama', 'Kehadiran', 'Jumlah tamu', 'Ucapan', 'Tampilkan'];
 
+// Argument separator of formulas: ',' in English sheets, ';' in Indonesian
+// (and other comma-decimal) sheets. rapikanSheet() checks it first.
+var SEP = ',';
+
+// Write a formula with the separator this sheet uses. The formulas here have
+// no commas inside text, so every comma is an argument separator.
+function f_(formula) { return formula.replace(/,/g, SEP); }
+
+function detectSep_(sh) {
+  var cell = sh.getRange(sh.getMaxRows(), 1);
+  cell.setFormula('=IF(1,1,0)');
+  SpreadsheetApp.flush();
+  var ok = String(cell.getDisplayValue()) === '1';
+  cell.clearContent();
+  SEP = ok ? ',' : ';';
+  return SEP;
+}
+
 var C = {
   wine: '#5e1a28',      // burgundy
   cream: '#f8f0e2',
@@ -156,6 +174,7 @@ function rapikanSheet() {
   // A burgundy header means the sheet was styled before: keep the user's fonts.
   var styledBefore = !!sh && String(sh.getRange(1, 1).getBackground()).toLowerCase() === C.wine;
   sh = sheet_();
+  detectSep_(sh);
   styleRsvp_(sh, !styledBefore);
   styleSummary_(ss);
   ss.setActiveSheet(sh);
@@ -202,7 +221,7 @@ function styleRsvp_(sh, fresh) {
   var letter = function (name) { return String.fromCharCode(65 + m[name]); };
   sh.setConditionalFormatRules([
     SpreadsheetApp.newConditionalFormatRule()
-      .whenFormulaSatisfied('=AND($' + letter('Nama') + '2<>"",$' + letter('Tampilkan') + '2=FALSE)')
+      .whenFormulaSatisfied(f_('=AND($' + letter('Nama') + '2<>"",$' + letter('Tampilkan') + '2=FALSE)'))
       .setFontColor('#b3a6a8').setStrikethrough(true)
       .setRanges([sh.getRange(2, 1, rows - 1, cols - 1)]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Hadir')
@@ -269,7 +288,7 @@ function styleSummary_(ss) {
 
   if (!isNew) {
     // The tab exists: update the formulas only, keep your own look.
-    items.forEach(function (it, i) { sh.getRange(5 + i, 3).setFormula(it[1]); });
+    items.forEach(function (it, i) { sh.getRange(5 + i, 3).setFormula(f_(it[1])); });
     return;
   }
 
@@ -295,7 +314,7 @@ function styleSummary_(ss) {
     var r = 5 + i;
     sh.setRowHeight(r, 40);
     sh.getRange(r, 2).setValue(it[0]).setFontSize(11).setBackground(C.ivory);
-    sh.getRange(r, 3).setFormula(it[1]).setNumberFormat(it[2])
+    sh.getRange(r, 3).setFormula(f_(it[1])).setNumberFormat(it[2])
       .setFontFamily('Playfair Display').setFontSize(16).setFontWeight('bold')
       .setFontColor(C.wine).setHorizontalAlignment('right').setBackground(C.ivory);
   });
