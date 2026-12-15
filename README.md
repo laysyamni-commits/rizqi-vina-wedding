@@ -38,7 +38,7 @@ Setelah mengubah file mockup, jalankan build lagi (lihat di bawah).
 
 Setiap konfirmasi masuk sebagai 1 baris di tab `RSVP`.
 
-**Merapikan tampilan Sheet (sekali saja):** di editor Apps Script, pilih fungsi `rapikanSheet` di menu di sebelah tombol **Debug**, lalu klik **Run**. Fungsi ini memberi warna undangan pada tab `RSVP` dan membuat tab `Ringkasan` berisi jumlah tamu. Data tidak berubah. Deploy ulang tidak perlu. Untuk menyembunyikan ucapan dari website, ubah kolom **Tampilkan** menjadi `FALSE`.
+**Merapikan tampilan Sheet:** di editor Apps Script, pilih fungsi `rapikanSheet` di menu di sebelah tombol **Debug**, lalu klik **Run**. Fungsi ini memberi warna undangan dan border pada tab `RSVP`, menambah kolom **No** yang bernomor otomatis, dan membuat tab `Ringkasan`. Data tamu tidak berubah. Kalau Sheet sudah pernah dirapikan, font, ukuran font, dan lebar kolom Anda tetap dipakai. Setiap baris baru otomatis mengikuti format baris di atasnya.
 
 Jika `RSVP_URL` kosong, website berjalan dalam mode demo. Formulir tidak menyimpan data, dan ucapan contoh yang tampil.
 
