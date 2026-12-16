@@ -42,7 +42,7 @@ class UndanganPage extends DCLogic {
     const stories = [
       { title: 'When Worlds Collide', date: '2024', text: 'Tidak ada yang kebetulan di dunia ini. Semua sudah tersusun dengan sangat rapi oleh Sang Maha Kuasa; kita tidak bisa memilih kepada siapa kita akan jatuh cinta. Kami bertemu pertama kalinya tanpa sengaja pada tahun 2024.' },
       { title: 'We Found The Rhythm', date: '2024', text: 'Katanya cinta dapat tumbuh dengan kebersamaan. Seiring berjalannya waktu, pertemuan itu berkembang menjadi kisah yang kami rawat perlahan: belajar tentang kepercayaan, pengertian, dan bagaimana saling menjaga.' },
-      { title: 'A Promise Carved In Time', date: '30 AGUSTUS 2026', text: 'Setelah bertahun-tahun saling mengenal, ia datang membawa niat tulus bersama kedua orang tuanya. Hari itu menjadi saksi ketika dua hati menyatukan harapan dalam ridha keluarga dan bimbingan-Nya.' }
+      { title: 'A Promise Carved In Time', date: '10 JANUARI 2027', text: 'Setelah bertahun-tahun saling mengenal, ia datang membawa niat tulus bersama kedua orang tuanya. Hari itu menjadi saksi ketika dua hati menyatukan harapan dalam ridha keluarga dan bimbingan-Nya.' }
     ];
     const diff = Math.max(0, new Date('2027-01-10T09:00:00+07:00').getTime() - S.now);
     const pad = (n) => String(n).padStart(2, '0');
